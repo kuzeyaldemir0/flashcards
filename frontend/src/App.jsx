@@ -1,121 +1,115 @@
 import { useState } from "react"
-import heroImg from "./assets/hero.png"
-import reactLogo from "./assets/react.svg"
-import viteLogo from "./assets/vite.svg"
-import "./App.css"
+import { Routes, Route, Link } from "react-router-dom"
 
-function App() {
-  const [count, setCount] = useState(0)
+const Home = () => {
+  return <h1>Home Page</h1>
+}
+
+const Login = () => {
+  return <h1>Login Page</h1>
+}
+
+const Card = ({ card }) => {
+  const [showAnswer, setShowAnswer] = useState(false)
+
+  const handleTap = () => {
+    setShowAnswer(!showAnswer)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div>
+      <button onClick={handleTap}>
+        {!showAnswer ? (
+          <p>Question: {card.question} </p>
+        ) : (
+          <p>Answer: {card.answer} </p>
+        )}
+      </button>
+    </div>
+  )
+}
+
+const Study = ({ flashcards, handleCompleted }) => {
+  const [cardId, setCardId] = useState(null)
+
+  const handlePractice = () => {
+    let idx = Math.floor(Math.random() * flashcards.length)
+    setCardId(flashcards[idx].id)
+  }
+
+  const card = flashcards.find(card => card.id === cardId)
+
+  return (
+    <div>
+      <h1>Study Page</h1>
+      {cardId === null ? (
+        <button onClick={handlePractice}>Start practicing flashcards</button>
+      ) : (
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <Card key={cardId} card={card} />
+          <button onClick={() => handleCompleted(cardId)}>
+            Mark as completed
+          </button>
+          <button onClick={handlePractice}>Next Card</button>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      )}
+    </div>
+  )
+}
 
-      <div className="ticks"></div>
+const initialCards = [
+  {
+    id: 1,
+    question:
+      "A cowboy rides into town on Monday, stays for three days, and leaves on Monday. How?",
+    answer: "His horse is named Monday.",
+    done: false,
+  },
+  {
+    id: 2,
+    question: "What is always in front of you but can’t be seen?",
+    answer: "The future.",
+    done: false,
+  },
+]
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+const App = () => {
+  const [flashcards, setFlashcards] = useState(initialCards)
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+  const linkStyle = {
+    margin: 20,
+  }
+
+  const handleCompleted = id => {
+    setFlashcards(cards =>
+      cards.map(card => (card.id === id ? { ...card, done: true } : card)),
+    )
+  }
+
+  return (
+    <div>
+      <nav>
+        <Link to="/" style={linkStyle}>
+          Home
+        </Link>
+        <Link to="/login" style={linkStyle}>
+          Login
+        </Link>
+        <Link to="/study" style={linkStyle}>
+          Study
+        </Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />}></Route>
+        <Route path="/login" element={<Login />}></Route>
+        <Route
+          path="/study"
+          element={
+            <Study flashcards={flashcards} handleCompleted={handleCompleted} />
+          }
+        ></Route>
+      </Routes>
+    </div>
   )
 }
 
