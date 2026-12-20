@@ -12,6 +12,7 @@ const cardSchema = mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
+    required: true,
   },
 })
 
@@ -23,4 +24,6 @@ cardSchema.set("toJSON", {
   },
 })
 
-module.exports = mongoose.model("Card", cardSchema)
+const Card = mongoose.model("Card", cardSchema)
+
+module.exports = Card
