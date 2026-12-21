@@ -1,17 +1,10 @@
 const bcrypt = require("bcrypt")
 const User = require("../models/user")
 const usersRouter = require("express").Router()
+const { validateUser } = require("../utils/validation")
 
-usersRouter.post("/", async (request, response) => {
+usersRouter.post("/", validateUser, async (request, response) => {
   const { name, email, password } = request.body
-
-  if (!password) {
-    return response.status(400).json({ error: "password is required" })
-  } else if (password.length <= 3) {
-    return response
-      .status(400)
-      .json({ error: "password must be at least 4 chars" })
-  }
 
   const saltRounds = 10
   const passwordHash = await bcrypt.hash(password, saltRounds)

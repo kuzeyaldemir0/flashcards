@@ -7,8 +7,12 @@ const userSchema = mongoose.Schema({
     required: true,
     unique: true,
     lowercase: true,
+    trim: true,
   },
-  passwordHash: String,
+  passwordHash: {
+    type: String,
+    required: true,
+  },
   cards: [
     {
       type: mongoose.Schema.Types.ObjectId,

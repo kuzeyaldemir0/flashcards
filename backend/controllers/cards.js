@@ -1,5 +1,6 @@
 const Card = require("../models/card")
 const cardRouter = require("express").Router()
+const { validateCard } = require("../utils/validation")
 
 cardRouter.get("/", async (request, response) => {
   const cards = await Card.find({ user: request.user._id }).populate("user", {
@@ -24,7 +25,7 @@ cardRouter.get("/:id", async (request, response) => {
   response.json(card)
 })
 
-cardRouter.post("/", async (request, response) => {
+cardRouter.post("/", validateCard, async (request, response) => {
   const body = request.body
   const user = request.user
 
@@ -56,13 +57,11 @@ cardRouter.delete("/:id", async (request, response) => {
     await user.save()
     response.status(204).end()
   } else {
-    response
-      .status(403)
-      .json({ error: "User is not authorized delete this card" })
+    response.status(403).json({ error: "User is not authorized delete this card" })
   }
 })
 
-cardRouter.put("/:id", async (request, response) => {
+cardRouter.put("/:id", validateCard, async (request, response) => {
   const { question, answer } = request.body
   const user = request.user
   const id = request.params.id
@@ -71,12 +70,6 @@ cardRouter.put("/:id", async (request, response) => {
 
   if (!card) {
     return response.status(404).json({ error: "Card not found" })
-  }
-
-  if (!question || !answer) {
-    return response.status(400).json({
-      error: "Question and answer are required",
-    })
   }
 
   card.question = question

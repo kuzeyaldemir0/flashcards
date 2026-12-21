@@ -4,10 +4,12 @@ const cardSchema = mongoose.Schema({
   question: {
     type: String,
     required: true,
+    trim: true,
   },
   answer: {
     type: String,
     required: true,
+    trim: true,
   },
   user: {
     type: mongoose.Schema.Types.ObjectId,
