@@ -62,4 +62,29 @@ cardRouter.delete("/:id", async (request, response) => {
   }
 })
 
+cardRouter.put("/:id", async (request, response) => {
+  const { question, answer } = request.body
+  const user = request.user
+  const id = request.params.id
+
+  const card = await Card.findOne({ _id: id, user: user._id })
+
+  if (!card) {
+    return response.status(404).json({ error: "Card not found" })
+  }
+
+  if (!question || !answer) {
+    return response.status(400).json({
+      error: "Question and answer are required",
+    })
+  }
+
+  card.question = question
+  card.answer = answer
+
+  const updatedCard = await card.save()
+
+  response.json(updatedCard)
+})
+
 module.exports = cardRouter
