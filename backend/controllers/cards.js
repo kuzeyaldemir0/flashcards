@@ -13,7 +13,10 @@ cardRouter.get("/:id", async (request, response) => {
   const id = request.params.id
   const card = await Card.findOne({ user: request.user._id, _id: id }).populate(
     "user",
-    { email: 1, name: 1 },
+    {
+      email: 1,
+      name: 1,
+    },
   )
   if (!card) {
     return response.status(404).json({ error: "Card not found" })
@@ -33,7 +36,7 @@ cardRouter.post("/", async (request, response) => {
 
   const savedCard = await card.save()
   await savedCard.populate("user", { email: 1, name: 1 })
-  user.cards = user.cards.concat(card._id)
+  user.cards = user.cards.concat(savedCard._id)
   await user.save()
   response.status(201).json(savedCard)
 })
@@ -55,7 +58,7 @@ cardRouter.delete("/:id", async (request, response) => {
   } else {
     response
       .status(403)
-      .json({ error: "User is not authorized delete this blog" })
+      .json({ error: "User is not authorized delete this card" })
   }
 })
 
