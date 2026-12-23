@@ -2,8 +2,9 @@ const bcrypt = require("bcrypt")
 const jwt = require("jsonwebtoken")
 const User = require("../models/user")
 const loginRouter = require("express").Router()
+const { validateUser } = require("../utils/validation")
 
-loginRouter.post("/", async (request, response) => {
+loginRouter.post("/", validateUser, async (request, response) => {
   const { email, password } = request.body
 
   const user = await User.findOne({ email: email })
