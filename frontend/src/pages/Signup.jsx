@@ -1,16 +1,61 @@
+import { useState } from "react"
+import userService from "../services/users"
+import { useNavigate } from "react-router-dom"
+
 const Signup = () => {
+  const [name, setName] = useState("")
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const navigate = useNavigate()
+
+  const handleSignup = async event => {
+    event.preventDefault()
+
+    const user = await userService.signup({ name, email, password })
+    setName("")
+    setEmail("")
+    setPassword("")
+    console.log(`User ${user.name} is created`)
+    navigate("/login")
+  }
+
   return (
-    <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-      <legend className="fieldset-legend">Sign up</legend>
+    <form onSubmit={handleSignup}>
+      <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+        <legend className="fieldset-legend">Sign up</legend>
 
-      <label className="label">Email</label>
-      <input type="email" className="input" placeholder="Email" />
+        <label className="label">Name</label>
+        <input
+          type="text"
+          className="input"
+          placeholder="Name"
+          value={name}
+          onChange={e => setName(e.target.value)}
+        />
 
-      <label className="label">Password</label>
-      <input type="password" className="input" placeholder="Password" />
+        <label className="label">Email</label>
+        <input
+          type="email"
+          className="input"
+          placeholder="Email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+        />
 
-      <button className="btn btn-neutral mt-4">Sign up</button>
-    </fieldset>
+        <label className="label">Password</label>
+        <input
+          type="password"
+          className="input"
+          placeholder="Password"
+          value={password}
+          onChange={e => setPassword(e.target.value)}
+        />
+
+        <button type="submit" className="btn btn-neutral mt-4">
+          Sign up
+        </button>
+      </fieldset>
+    </form>
   )
 }
 
