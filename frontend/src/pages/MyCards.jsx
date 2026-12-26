@@ -24,7 +24,7 @@ const MyCards = ({ setUser }) => {
     getAllCards()
   }, [setUser])
 
-  const handleAddCard = async event => {
+  const handleAdd = async event => {
     event.preventDefault()
 
     try {
@@ -42,11 +42,25 @@ const MyCards = ({ setUser }) => {
     }
   }
 
+  const handleDelete = async id => {
+    try {
+      await cardService.deleteCard(id)
+      setCards(previousCards => previousCards.filter(card => card.id !== id))
+    } catch (error) {
+      if (error.response?.status === 401) {
+        localStorage.removeItem("user")
+        setUser(null)
+      } else {
+        console.error(error)
+      }
+    }
+  }
+
   return (
     <div>
-      <form onSubmit={handleAddCard} className="my-8">
+      <form onSubmit={handleAdd} className="my-8">
         <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs mx-auto border p-4">
-          <legend className="fieldset-legend text-xl">Add a new Card</legend>
+          <legend className="fieldset-legend text-xl">Add a new card</legend>
 
           <label className="label">Question</label>
           <input
@@ -73,14 +87,19 @@ const MyCards = ({ setUser }) => {
       </form>
       <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-4/5 mx-auto">
         {cards.map(card => (
-          <div key={card.id} className="card card-dash bg-base-100">
+          <div key={card.id} className="card card-dash bg-base-200">
             <div className="card-body">
               <h2 className="card-title">Question</h2>
               <p>{card.question}</p>
               <h2 className="card-title">Answer</h2>
               <p>{card.answer}</p>
               <div className="card-actions justify-end">
-                <button className="btn btn-primary">Delete Card</button>
+                <button
+                  className="btn btn-outline btn-error"
+                  onClick={() => handleDelete(card.id)}
+                >
+                  Delete Card
+                </button>
               </div>
             </div>
           </div>

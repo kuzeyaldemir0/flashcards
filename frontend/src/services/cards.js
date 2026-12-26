@@ -20,4 +20,8 @@ const create = async newCard => {
   return response.data
 }
 
-export default { setConfig, getAll, create }
+const deleteCard = async id => {
+  await axios.delete(`${baseUrl}/${id}`, config)
+}
+
+export default { setConfig, getAll, create, deleteCard }
