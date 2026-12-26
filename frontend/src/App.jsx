@@ -3,6 +3,8 @@ import { Routes, Route, Navigate } from "react-router-dom"
 import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import MyCards from "./pages/MyCards"
+import Study from "./pages/Study"
+import Navbar from "./components/Navbar"
 import cardService from "./services/cards"
 
 const savedUser = JSON.parse(localStorage.getItem("user"))
@@ -15,15 +17,22 @@ const App = () => {
 
   return (
     <>
+      {user && <Navbar />}
       <Routes>
+        <Route path="/signup" element={<Signup setUser={setUser} />} />
+        <Route path="/login" element={<Login setUser={setUser} />} />
         <Route
           path="/"
           element={
             user ? <MyCards setUser={setUser} /> : <Navigate to="/login" replace />
           }
         />
-        <Route path="/signup" element={<Signup setUser={setUser} />} />
-        <Route path="/login" element={<Login setUser={setUser} />} />
+        <Route
+          path="study"
+          element={
+            user ? <Study setUser={setUser} /> : <Navigate to="/login" replace />
+          }
+        />
       </Routes>
     </>
   )
