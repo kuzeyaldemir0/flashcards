@@ -5,6 +5,7 @@ const MyCards = ({ setUser }) => {
   const [cards, setCards] = useState([])
   const [question, setQuestion] = useState("")
   const [answer, setAnswer] = useState("")
+  const [tags, setTags] = useState("")
 
   useEffect(() => {
     const getAllCards = async () => {
@@ -28,10 +29,15 @@ const MyCards = ({ setUser }) => {
     event.preventDefault()
 
     try {
-      const newCard = await cardService.create({ question, answer })
+      const tagList = tags
+        .split(",")
+        .map(tag => tag.trim())
+        .filter(tag => tag !== "")
+      const newCard = await cardService.create({ question, answer, tags: tagList })
       setCards(previousCards => previousCards.concat(newCard))
       setQuestion("")
       setAnswer("")
+      setTags("")
     } catch (error) {
       if (error.response?.status === 401) {
         localStorage.removeItem("user")
@@ -80,6 +86,15 @@ const MyCards = ({ setUser }) => {
             onChange={e => setAnswer(e.target.value)}
           />
 
+          <label className="label">Tags</label>
+          <input
+            type="text"
+            className="input"
+            placeholder="Tags"
+            value={tags}
+            onChange={e => setTags(e.target.value)}
+          />
+
           <button type="submit" className="btn btn-neutral mt-4">
             Add Card
           </button>
@@ -93,6 +108,12 @@ const MyCards = ({ setUser }) => {
               <p>{card.question}</p>
               <h2 className="card-title">Answer</h2>
               <p>{card.answer}</p>
+              {card.tags.length !== 0 && <h2 className="card-title">Tags</h2>}
+              {card.tags?.map(tag => (
+                <span key={tag} className="badge badge-secondary">
+                  {tag}
+                </span>
+              ))}
               <div className="card-actions justify-end">
                 <button
                   className="btn btn-outline btn-error"

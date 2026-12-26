@@ -32,6 +32,7 @@ cardRouter.post("/", validateCard, async (request, response) => {
   const card = new Card({
     question: body.question,
     answer: body.answer,
+    tags: body.tags,
     user: user._id,
   })
 

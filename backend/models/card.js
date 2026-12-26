@@ -11,6 +11,7 @@ const cardSchema = mongoose.Schema({
     required: true,
     trim: true,
   },
+  tags: [String],
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
