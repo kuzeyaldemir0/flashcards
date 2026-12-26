@@ -37,7 +37,7 @@ const unknownEndpoint = (request, response) => {
 }
 
 const errorHandler = (error, request, response, next) => {
-  console.error(error.message)
+  console.error(error)
 
   if (error.name === "CastError") {
     return response.status(400).json({ error: "Invalid id" })
@@ -53,6 +53,10 @@ const errorHandler = (error, request, response, next) => {
 
   if (error.name === "JsonWebTokenError") {
     return response.status(401).json({ error: "Invalid token" })
+  }
+
+  if (error.name === "TokenExpiredError") {
+    return response.status(401).json({ error: "Token expired" })
   }
 
   next(error)

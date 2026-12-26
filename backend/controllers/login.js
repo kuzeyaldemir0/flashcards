@@ -22,7 +22,7 @@ loginRouter.post("/", validateUser, async (request, response) => {
     id: user._id,
   }
 
-  const token = jwt.sign(tokenPayload, process.env.SECRET)
+  const token = jwt.sign(tokenPayload, process.env.SECRET, { expiresIn: "7d" })
 
   response.status(200).json({ token: token, email: user.email })
 })
