@@ -1,6 +1,7 @@
 import { useState } from "react"
-import loginService from "../services/login"
 import { useNavigate, Link } from "react-router-dom"
+import cardService from "../services/cards"
+import loginService from "../services/login"
 
 const Login = ({ setUser }) => {
   const [email, setEmail] = useState("")
@@ -11,10 +12,11 @@ const Login = ({ setUser }) => {
     event.preventDefault()
 
     const user = await loginService.login({ email, password })
+    cardService.setConfig(user.token)
+    localStorage.setItem("user", JSON.stringify(user))
     setUser(user)
     setEmail("")
     setPassword("")
-    console.log(`User ${user.email} is logged in`)
     navigate("/", { replace: true })
   }
 

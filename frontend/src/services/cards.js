@@ -15,4 +15,9 @@ const getAll = async () => {
   return response.data
 }
 
-export default { setConfig, getAll }
+const create = async newCard => {
+  const response = await axios.post(baseUrl, newCard, config)
+  return response.data
+}
+
+export default { setConfig, getAll, create }

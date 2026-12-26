@@ -1,8 +1,10 @@
 import { useState } from "react"
-import userService from "../services/users"
 import { useNavigate, Link } from "react-router-dom"
+import cardService from "../services/cards"
+import loginService from "../services/login"
+import userService from "../services/users"
 
-const Signup = () => {
+const Signup = ({ setUser }) => {
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -11,12 +13,15 @@ const Signup = () => {
   const handleSignup = async event => {
     event.preventDefault()
 
-    const user = await userService.signup({ name, email, password })
+    await userService.signup({ name, email, password })
+    const user = await loginService.login({ email, password })
+    cardService.setConfig(user.token)
+    localStorage.setItem("user", JSON.stringify(user))
+    setUser(user)
     setName("")
     setEmail("")
     setPassword("")
-    console.log(`User ${user.name} is created`)
-    navigate("/login")
+    navigate("/", { replace: true })
   }
 
   return (
