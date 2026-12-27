@@ -8,6 +8,7 @@ const Study = ({ setUser }) => {
   const [isStudying, setIsStudying] = useState(false)
   const [showAnswer, setShowAnswer] = useState(false)
   const [userAnswer, setUserAnswer] = useState("")
+  const [currentIdx, setCurrentIdx] = useState(0)
 
   useEffect(() => {
     const getAllCards = async () => {
@@ -39,14 +40,28 @@ const Study = ({ setUser }) => {
     setShowAnswer(!showAnswer)
   }
 
+  const handlePrev = () => {
+    setCurrentIdx(currentIdx - 1)
+    setUserAnswer("")
+    setShowAnswer(false)
+  }
+
+  const handleNext = () => {
+    setCurrentIdx(currentIdx + 1)
+    setUserAnswer("")
+    setShowAnswer(false)
+  }
+
   if (isStudying) {
     return (
       <div className="flex flex-col items-center gap-6 mt-10">
-        <h1 className="text-xl">We're currently in the study mode!</h1>
+        <h1 className="text-xl font-bold">
+          Progress: {currentIdx + 1}/{filteredCards.length}
+        </h1>
         <div className="card bg-base-100 w-96 shadow-sm">
           {!showAnswer && (
             <div className="card-body" onClick={handleFlip}>
-              <h2 className="card-title">{filteredCards[0].question}</h2>
+              <h2 className="card-title">{filteredCards[currentIdx].question}</h2>
               <textarea
                 className="textarea"
                 placeholder="Enter your answer"
@@ -59,11 +74,27 @@ const Study = ({ setUser }) => {
           {showAnswer && (
             <div className="card-body" onClick={handleFlip}>
               <h2 className="card-title">Correct answer</h2>
-              <p>{filteredCards[0].answer} </p>
+              <p>{filteredCards[currentIdx].answer} </p>
               <h2 className="card-title">Your answer</h2>
               <p>{userAnswer} </p>
             </div>
           )}
+        </div>
+        <div className="flex justify-between w-90">
+          <button
+            className="btn btn-secondary w-20"
+            onClick={handlePrev}
+            disabled={currentIdx <= 0}
+          >
+            Previous
+          </button>
+          <button
+            className="btn btn-secondary w-20"
+            onClick={handleNext}
+            disabled={currentIdx >= filteredCards.length - 1}
+          >
+            Next
+          </button>
         </div>
       </div>
     )

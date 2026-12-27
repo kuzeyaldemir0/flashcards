@@ -19,7 +19,7 @@ const TagSelection = ({
 
   return (
     <div className="flex flex-col items-center gap-10 mt-16">
-      <h1 className="text-2xl font-bold">Start Practicing!</h1>
+      <h1 className="text-2xl font-bold">Start practicing your flashcards!</h1>
       <p>Select tags to narrow down your practice session.</p>
       <div className="flex flex-wrap justify-center gap-2">
         {allTags.map(tag => (
@@ -38,7 +38,7 @@ const TagSelection = ({
         className="btn text-lg"
         disabled={filteredCards.length === 0}
       >
-        Start practicing
+        Start your practice session
       </button>
     </div>
   )
