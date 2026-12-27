@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react"
 import cardService from "../services/cards"
+import TagSelection from "../components/TagSelection"
 
 const Study = ({ setUser }) => {
   const [cards, setCards] = useState([])
   const [selectedTags, setSelectedTags] = useState([])
+  const [isStudying, setIsStudying] = useState(false)
+  const [showAnswer, setShowAnswer] = useState(false)
+  const [userAnswer, setUserAnswer] = useState("")
 
   useEffect(() => {
     const getAllCards = async () => {
@@ -22,51 +26,58 @@ const Study = ({ setUser }) => {
     getAllCards()
   }, [setUser])
 
-  const handleTagClick = tag => {
-    if (selectedTags.includes(tag)) {
-      setSelectedTags(previousTags =>
-        previousTags.filter(currentTag => currentTag !== tag),
-      )
-    } else {
-      setSelectedTags(previousTags => previousTags.concat(tag))
-    }
-  }
-
   const handleStudy = () => {
-    console.log("Study started")
+    setIsStudying(true)
   }
 
-  const allTags = [...new Set(cards.map(card => card.tags).flat(1))]
   const filteredCards =
     selectedTags.length === 0
       ? cards
       : cards.filter(card => selectedTags.every(tag => card.tags.includes(tag)))
 
-  return (
-    <div className="flex flex-col items-center gap-10 mt-16">
-      <h1 className="text-2xl font-bold">Start Practicing!</h1>
-      <p>Select tags to narrow down your practice session.</p>
-      <div className="flex flex-wrap justify-center gap-2">
-        {allTags.map(tag => (
-          <button
-            key={tag}
-            className={`btn ${selectedTags.includes(tag) ? "btn-secondary" : "btn-outline"}`}
-            onClick={() => handleTagClick(tag)}
-          >
-            {tag}
-          </button>
-        ))}
+  const handleFlip = () => {
+    setShowAnswer(!showAnswer)
+  }
+
+  if (isStudying) {
+    return (
+      <div className="flex flex-col items-center gap-6 mt-10">
+        <h1 className="text-xl">We're currently in the study mode!</h1>
+        <div className="card bg-base-100 w-96 shadow-sm">
+          {!showAnswer && (
+            <div className="card-body" onClick={handleFlip}>
+              <h2 className="card-title">{filteredCards[0].question}</h2>
+              <textarea
+                className="textarea"
+                placeholder="Enter your answer"
+                onClick={event => event.stopPropagation()}
+                value={userAnswer}
+                onChange={e => setUserAnswer(e.target.value)}
+              ></textarea>
+            </div>
+          )}
+          {showAnswer && (
+            <div className="card-body" onClick={handleFlip}>
+              <h2 className="card-title">Correct answer</h2>
+              <p>{filteredCards[0].answer} </p>
+              <h2 className="card-title">Your answer</h2>
+              <p>{userAnswer} </p>
+            </div>
+          )}
+        </div>
       </div>
-      <p>{filteredCards.length} cards available</p>
-      <button
-        onClick={handleStudy}
-        className="btn text-lg"
-        disabled={filteredCards.length === 0}
-      >
-        Start practicing
-      </button>
-    </div>
-  )
+    )
+  } else {
+    return (
+      <TagSelection
+        cards={cards}
+        filteredCards={filteredCards}
+        selectedTags={selectedTags}
+        setSelectedTags={setSelectedTags}
+        handleStudy={handleStudy}
+      />
+    )
+  }
 }
 
 export default Study
