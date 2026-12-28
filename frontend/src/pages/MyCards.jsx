@@ -69,28 +69,24 @@ const MyCards = ({ setUser }) => {
           <legend className="fieldset-legend text-xl">Add a new card</legend>
 
           <label className="label">Question</label>
-          <input
-            type="text"
-            className="input"
-            placeholder="Question"
+          <textarea
+            className="textarea"
             value={question}
             onChange={e => setQuestion(e.target.value)}
           />
 
           <label className="label">Answer</label>
-          <input
-            type="text"
-            className="input"
-            placeholder="Answer"
+          <textarea
+            className="textarea"
             value={answer}
             onChange={e => setAnswer(e.target.value)}
           />
 
-          <label className="label">Tags</label>
+          <label className="label">Tags (optional)</label>
           <input
             type="text"
             className="input"
-            placeholder="Tags"
+            placeholder="Separate tags with commas"
             value={tags}
             onChange={e => setTags(e.target.value)}
           />
