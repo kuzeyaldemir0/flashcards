@@ -10,6 +10,10 @@ const setConfig = newToken => {
   }
 }
 
+const clearConfig = () => {
+  config = null
+}
+
 const getAll = async () => {
   const response = await axios.get(baseUrl, config)
   return response.data
@@ -24,4 +28,4 @@ const deleteCard = async id => {
   await axios.delete(`${baseUrl}/${id}`, config)
 }
 
-export default { setConfig, getAll, create, deleteCard }
+export default { setConfig, clearConfig, getAll, create, deleteCard }

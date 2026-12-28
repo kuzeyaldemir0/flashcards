@@ -15,9 +15,15 @@ if (savedUser) {
 const App = () => {
   const [user, setUser] = useState(savedUser)
 
+  const handleLogout = () => {
+    cardService.clearConfig()
+    localStorage.removeItem("user")
+    setUser(null)
+  }
+
   return (
     <>
-      {user && <Navbar />}
+      {user && <Navbar handleLogout={handleLogout} />}
       <Routes>
         <Route path="/signup" element={<Signup setUser={setUser} />} />
         <Route path="/login" element={<Login setUser={setUser} />} />
