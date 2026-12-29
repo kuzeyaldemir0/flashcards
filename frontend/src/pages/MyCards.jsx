@@ -14,7 +14,6 @@ const MyCards = ({ setUser }) => {
         setCards(cards)
       } catch (error) {
         if (error.response?.status === 401) {
-          localStorage.removeItem("user")
           setUser(null)
         } else {
           console.error(error)
@@ -40,7 +39,6 @@ const MyCards = ({ setUser }) => {
       setTags("")
     } catch (error) {
       if (error.response?.status === 401) {
-        localStorage.removeItem("user")
         setUser(null)
       } else {
         console.error(error)
@@ -54,7 +52,6 @@ const MyCards = ({ setUser }) => {
       setCards(previousCards => previousCards.filter(card => card.id !== id))
     } catch (error) {
       if (error.response?.status === 401) {
-        localStorage.removeItem("user")
         setUser(null)
       } else {
         console.error(error)

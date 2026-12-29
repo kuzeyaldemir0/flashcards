@@ -22,7 +22,6 @@ const Study = ({ setUser }) => {
         setCards(cards)
       } catch (error) {
         if (error.response?.status === 401) {
-          localStorage.removeItem("user")
           setUser(null)
         } else {
           console.error(error)

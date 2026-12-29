@@ -1,23 +1,28 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Routes, Route, Navigate } from "react-router-dom"
 import Signup from "./pages/Signup"
 import Login from "./pages/Login"
 import MyCards from "./pages/MyCards"
 import Study from "./pages/Study"
 import Navbar from "./components/Navbar"
-import cardService from "./services/cards"
-
-const savedUser = JSON.parse(localStorage.getItem("user"))
-if (savedUser) {
-  cardService.setConfig(savedUser.token)
-}
+import axios from "axios"
 
 const App = () => {
-  const [user, setUser] = useState(savedUser)
+  const [user, setUser] = useState(null)
+  const [loading, setLoading] = useState(true)
 
-  const handleLogout = () => {
-    cardService.clearConfig()
-    localStorage.removeItem("user")
+  useEffect(() => {
+    axios
+      .get("/api/login/me")
+      .then(response => setUser(response.data))
+      .catch(() => setUser(null))
+      .finally(() => setLoading(false))
+  }, [])
+
+  if (loading) return null
+
+  const handleLogout = async () => {
+    await axios.post("/api/logout")
     setUser(null)
   }
 
